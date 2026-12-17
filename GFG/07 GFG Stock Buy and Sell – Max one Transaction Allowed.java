@@ -2,6 +2,7 @@ class Solution {
     public int maxProfit(int[] prices) {
         // Code here
         int size = prices.length;
+
         
         //lets try the brute force 
         // int prev = 0;
