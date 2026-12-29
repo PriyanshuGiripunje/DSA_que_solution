@@ -27,13 +27,30 @@ class Solution {
         
         
         //Now the hashmap approach
-        // HashMap<Integer,Integer> map = new HashMap<>();
-        // for(int ele : arr){
-        //     map.put(ele, 1);
-        // }
-        // for(int i = 0; ;i++){
-        //     map.get(arr[i], )
-        // }
+        HashMap <Integer, Integer> map = new HashMap<>();
+        int n = arr.length;
+        for (int i = 0; i<n ; i++){
+            map.put(arr[i], 0);
+        }
+        
+        //now counting frequency
+        for (int i = 0; i<n ; i++){
+            map.replace(arr[i],map.get(arr[i])+1);
+        }
+        
+        int req = n/3;
+        HashSet<Integer> set = new HashSet <>();
+        for (int i = 0; i<n ; i++){
+            if( map.get(arr[i]) > req ){
+                set.add(arr[i]);
+            }
+        }
+        ArrayList <Integer> list = new ArrayList<>();
+        for(int ele : set){
+            list.add(ele);
+        }
+        Collections.sort(list);
+        return list;
         
         
         
