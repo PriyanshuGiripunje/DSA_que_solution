@@ -13,35 +13,35 @@ class Solution {
     
     void nextPermutation(int[] arr) {
         // code here
-        int t=0;
+        int n = arr.length;
+
+        // Find the pivot index
         int pivot = -1;
-        int s = arr.length;
-        // first search for pivot
-        for (int i = 0;i<s-1 ; i++){
-            if(arr[i] < arr[i+1]){
+        for (int i = n - 2; i >= 0; i--) {
+            if (arr[i] < arr[i + 1]) {
                 pivot = i;
+                break;
             }
         }
-        if(pivot == -1){
-            //reverse the array
-            reverse(arr, 0,s-1);
-            return;
+
+        // If pivot point does not exist, 
+        // reverse the whole array
+        if (pivot == -1) {
+            reverse(arr, 0, n - 1);
+            return ;
         }
-        int next = Integer.MAX_VALUE;
-        int index_next=0;
-        for(int i = pivot+1;i<s  ; i++){
-            if(arr[i] > arr[pivot] && arr[i] <= next){
-                next = arr[i];
-                index_next = i;
-                continue;
-            }//else if(i == s-1 && index_next == 0){
-               // index_next = s-1;
-            //}
+
+        // Find the element from the right 
+        // that is greater than pivot
+        for (int i = n - 1; i > pivot; i--) {
+            if (arr[i] > arr[pivot]) {
+                swap(arr, i, pivot);
+                break;
+            }
         }
-        t = arr[index_next];
-        arr[index_next] = arr[pivot];
-        arr[pivot] = t;
-        reverse(arr, pivot+1, s-1);
-        
+
+        // Reverse the elements from pivot + 1 to the end
+        reverse(arr, pivot + 1, n - 1);
+    
     }
 }
